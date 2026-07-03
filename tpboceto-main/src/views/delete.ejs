@@ -1,0 +1,28 @@
+<%- include("partials/head.ejs") %>
+<%- include("partials/nav.ejs") %>
+
+<main class="container-admin">
+    
+    <h1><%= title %></h1>
+    <p><%= about %></p>
+
+    <section class="detail-confirm-card">
+        
+        <form id="getProduct">
+            <div class="form-group">
+                <label for="id" class="form-label">ID del Producto a Eliminar:</label>
+                <input type="number" id="id" name="id" class="form-input" required placeholder="Ej: 1">
+            </div>
+            
+            <button type="submit" class="btn-submit">Buscar Producto</button>
+        </form>
+
+        <!-- Acá se va a renderizar la tarjeta del producto cuando el JS lo encuentre -->
+        <div id="contenedor-productos"></div>
+        
+    </section>
+</main>
+
+<%- include("partials/footer.ejs") %>
+
+<script src="/js/delete.js"></script>

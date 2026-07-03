@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Carrito - CompraGamer</title>
+    <script src="https://unpkg.com/jspdf@latest/dist/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="/css/styles.css">
+    
+</head>
+
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="/img/logo.png" alt="Logo CompraGamer" width="50">
+            <h1>CompraGamer Autoservicio</h1>
+        </div>
+
+        <nav>
+            <button onclick="window.location.href='productos.html'">Volver a Productos</button>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Tu Carrito de Compras</h2>
+
+        <section id="contenedor-carrito">
+
+            <ul id="lista-carrito"></ul>
+        </section>
+
+        <section class="resumen-compra">
+            <h3>Total: $<span id="total-carrito">0</span></h3>
+            <button id="btn-confirmar-compra">Confirmar Compra</button>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-integrantes">
+            <p>Integrantes: Ramiro Gómez y Nahuel Moya</p>
+        </div>
+        
+        <div class="footer-centro">
+            <p>2026 - Sistema Backoffice</p>
+        </div>
+        
+        <!-- div vacio para que la columna del centro quede en el medio -->
+        <div></div> 
+    </footer>
+
+    
+
+    <script src="index.js"></script>
+</body>
+
+</html>

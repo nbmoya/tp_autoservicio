@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - CompraGamer</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="/img/logo.png" alt="Logo CompraGamer" width="50">
+            <h1>CompraGamer Autoservicio</h1>
+        </div>
+        <nav>
+            <button onclick="window.location.href='index.html'">Inicio</button>
+            <button onclick="window.location.href='productos.html'">Productos</button>
+            <button onclick="window.location.href='carrito.html'">Ver Carrito 🛒</button>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Seleccioná tus productos</h2>
+        
+
+
+        <section class="grid-productos">
+            
+            <h3 id="titulo-hardware" class="titulo-seccion">Componentes de Hardware</h3>
+            <ul id="listado-hardware" class="productos-grid"></ul> 
+            
+            <h3 id="titulo-perifericos" class="titulo-seccion">Periféricos</h3>
+            <ul id="listado-perifericos" class="productos-grid"></ul>
+        </section>
+    </main>
+
+
+    <footer class="site-footer">
+        <div class="footer-integrantes">
+            <p>Integrantes: Ramiro Gómez y Nahuel Moya</p>
+        </div>
+        
+        <div class="footer-centro">
+            <p>2026 - Sistema Backoffice</p>
+        </div>
+        
+        <!-- div vacio para que la columna del centro quede en el medio -->
+        <div></div> 
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+
+</html>

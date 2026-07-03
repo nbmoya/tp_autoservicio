@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenida - CompraGamer Autoservicio</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="/img/logo.png" alt="Logo CompraGamer" width="50">
+            <h1>CompraGamer Autoservicio</h1>
+        </div>
+
+        <nav>
+            <!-- vacio intencionalmente, no hay navegación disponible aca -->
+        </nav>
+    </header>
+
+    <main class="container-admin">
+        <section class="detail-confirm-card" id="bienvenida-card">
+            
+            <h2 class="login-title">¡Bienvenido!</h2>
+            <p class="login-subtitle">Para comenzar con tu pedido, por favor ingresá tu nombre.</p>
+            
+            <form id="form-bienvenida">
+                <div class="form-group">
+                    <input type="text" id="nombreCliente" name="nombre" class="form-input" placeholder="Ej: Nahuel" required>
+                </div>
+                
+                <div id="contenedor-mensajes"></div>
+
+                <button type="submit" class="btn-submit">Continuar a Productos</button>
+            </form>
+
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-integrantes">
+            <p>Integrantes: Ramiro Gómez y Nahuel Moya</p>
+        </div>
+        
+        <div class="footer-centro">
+            <p>2026 - Sistema Backoffice</p>
+        </div>
+        
+        <!-- div vacio para que la columna del centro quede en el medio -->
+        <div></div> 
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+</html>

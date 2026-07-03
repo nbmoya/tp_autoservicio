@@ -1,0 +1,41 @@
+<%- include("partials/head.ejs") %>
+
+<main class="login-main">
+    <section class="login-section">
+        <h2 class="login-title"><%= title %></h2>
+        <p class="login-subtitle"><%= about %></p>
+        
+        <% if(typeof error !== "undefined") { %>
+            <div class="login-error">
+                <%= error %>
+            </div>
+        <% } %>
+
+        <form action="/login" method="POST">
+            <div class="form-group">
+                <label for="email" class="form-label">Email:</label>
+                <input type="email" id="email" name="email" class="form-input" required placeholder="admin@autoservicio.com">
+            </div>
+            
+            <div class="form-group">
+                <label for="password" class="form-label">Contrasena:</label>
+                <input type="password" id="password" name="password" class="form-input" required placeholder="••••••••" autocomplete="current-password">
+            </div>
+            
+            <button type="submit" class="btn-submit">
+                Ingresar al Dashboard
+            </button>
+            
+            <button type="button" id="btn-accesoRapido" class="btn-quick">Acceso Rapido </button>
+        </form>
+    </section>
+</main>
+
+<script>
+    document.getElementById("btn-accesoRapido").addEventListener("click", () => {
+        document.getElementById("email").value = "admin@autoservicio.com";
+        document.getElementById("password").value = "admin123";
+    });
+</script>
+
+<%- include("partials/footer.ejs") %>

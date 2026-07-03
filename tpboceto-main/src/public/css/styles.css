@@ -1,0 +1,652 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    background-color: #161616;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header y Navegacion Centrados */
+header {
+    display: flex;
+    padding: 15px 30px;
+    background-color: #000000;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    width: 100%;
+}
+
+header h1 {
+    color: #FF7B00;
+    font-size: 24px;
+}
+
+/* Contenedor del logo y título */
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Espacio reservado (placeholder) para el logo */
+.header-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    background-color: #222; /* Fondo temporal hasta que haya imagen */
+    border-radius: 50%;
+/*    border: 1px solid #FF7B00;*/
+}
+
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: #FF7B00;
+}
+
+/* Contenedor Principal del Dashboard (Centrado y Acotado) */
+.container-admin {
+    flex: 1;
+    padding: 40px 20px;
+    width: 100%;
+    max-width: 900px; /* Evita que el panel se estire en pantallas gigantes */
+    margin: 0 auto;   /* Centra horizontalmente todo el bloque de contenido */
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centra los hijos directamente en el medio */
+    text-align: center;
+}
+
+.container-admin h1 {
+    color: #FF7B00;
+    margin-bottom: 10px;
+    font-size: 32px;
+}
+
+.container-admin p {
+    color: #888;
+    margin-bottom: 30px;
+    font-size: 16px;
+}
+
+/* Formularios y Tarjetas de Detalle Acotados (No estirados) */
+.detail-confirm-card,
+#postProduct-form,
+#getProduct-form {
+    background-color: #000;
+    padding: 30px;
+    border-radius: 12px;
+    border: 2px solid #333;
+    width: 100%;
+    max-width: 500px; /* Tamaño ideal y compacto para formularios */
+    margin: 20px auto; /* Centra el bloque del formulario en el medio */
+    text-align: left; /* Mantiene los textos internos legibles a la izquierda */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.detail-confirm-card h3 {
+    color: #FF7B00;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #222;
+    padding-bottom: 10px;
+    font-size: 20px;
+}
+
+.detail-confirm-card p {
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #eee;
+}
+
+/* Campos de Formulario */
+.form-group {
+    margin-bottom: 20px;
+    width: 100%;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    color: #ccc;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #333;
+    background-color: #222;
+    color: white;
+    outline: none;
+    font-size: 14px;
+    transition: border-color 0.3s;
+}
+
+.form-input:focus {
+    border-color: #FF7B00;
+}
+
+/* Botones con tamaño controlado */
+.btn-submit {
+    background-color: #FF7B00;
+    border: none;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+    width: 100%;
+    font-size: 16px;
+    text-align: center;
+}
+
+.btn-submit:hover {
+    background-color: #e66a00;
+}
+
+.btn-delete-confirm {
+    background-color: #c92a2a;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    transition: background 0.3s;
+    font-size: 14px;
+    margin-top: 15px;
+    text-align: center;
+}
+
+.btn-delete-confirm:hover {
+    background-color: #a82222;
+}
+
+/* Alertas de exito/error acotadas */
+.mensaje {
+    width: 100%;
+    max-width: 500px; /* Mismo ancho de los formularios para simetria visual */
+    margin: 20px auto;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.mensaje-exito {
+    background-color: #0a3622;
+    color: #d1e7dd;
+    border: 1px solid #a3cfbb;
+}
+
+.mensaje-error {
+    background-color: #58151c;
+    color: #f1aeb5;
+    border: 1px solid #f1aeb5;
+}
+
+/* Grid de Productos centrado */
+.productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    width: 100%;
+    padding: 20px 0;
+    justify-content: center; /* Centra las tarjetas del grid si sobran espacios */
+}
+
+.card-producto {
+    background-color: #000;
+    border: 2px solid #333;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s;
+}
+
+.card-producto:hover {
+    transform: scale(1.02);
+}
+
+.card-producto img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.card-producto h4 {
+    margin: 5px 0;
+    font-size: 16px;
+    color: white;
+}
+
+.precio-producto {
+    color: #FF7B00;
+    font-weight: bold;
+    font-size: 18px;
+    margin: 8px 0;
+}
+
+.meta-info {
+    font-size: 12px;
+    color: #888;
+    margin-bottom: 6px;
+}
+
+.status-activo {
+    color: #00ff00;
+    font-weight: bold;
+}
+
+.status-inactivo {
+    color: #ff0000;
+    font-weight: bold;
+}
+
+/* Footer centrado */
+footer {
+    color: #666;
+    text-align: center;
+    padding: 20px;
+    font-size: 13px;
+    background-color: #000000;
+    margin-top: auto;
+    width: 100%;
+}
+
+.login-main {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Ocupa el 100% de la pantalla vertical */
+    width: 100%;
+    background-color: #161616;
+    padding: 20px;
+}
+
+/* Tarjeta de login ultra compacta y centrada */
+.login-section {
+    background-color: #000000;
+    padding: 40px 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    width: 100%;
+    max-width: 360px; /* Tamaño ideal para que no se estire nada */
+    margin: 0 auto;   /* Centrado horizontal absoluto */
+    border: 2px solid #333;
+    display: flex;
+    flex-direction: column;
+}
+
+.login-title {
+    color: #FF7B00;
+    margin-bottom: 8px;
+    font-size: 26px;
+    text-align: center;
+}
+
+.login-subtitle {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.login-error {
+    background-color: #58151c;
+    color: #f1aeb5;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border: 1px solid #f1aeb5;
+    font-size: 13px;
+    text-align: center;
+}
+
+.btn-action {
+    border: none;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 13px;
+    width: 100%;
+    margin-top: auto; /* Empuja el boton al fondo de la tarjeta */
+    transition: background 0.3s, transform 0.1s;
+    text-align: center;
+}
+
+.btn-action:active {
+    transform: scale(0.98);
+}
+
+.btn-desactivar {
+    background-color: #58151c;
+    color: #f1aeb5;
+    border: 1px solid #c92a2a;
+}
+
+.btn-desactivar:hover {
+    background-color: #c92a2a;
+    color: white;
+}
+
+.btn-activar {
+    background-color: #0a3622;
+    color: #d1e7dd;
+    border: 1px solid #198754;
+}
+
+.btn-activar:hover {
+    background-color: #198754;
+    color: white;
+}
+
+
+/* ==========================================================================
+   PARCHE DE COMPATIBILIDAD CON EL INDEX.JS (FRONTEND CLIENTE)
+   ========================================================================== */
+
+#listado-hardware, #listado-perifericos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    width: 100%;
+    padding: 20px 0;
+    list-style: none; /* Saca los puntitos negros de la lista */
+}
+
+.li-producto {
+    background-color: #000;
+    border: 2px solid #333;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s;
+}
+
+.li-producto:hover {
+    transform: scale(1.02);
+}
+
+.img-producto {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.nombre-producto {
+    margin: 5px 0;
+    font-size: 16px;
+    color: white;
+}
+
+/* Estilo para el boton de agregar que genera tu JS */
+.btn-sumar-a-carrito {
+    background-color: #FF7B00;
+    border: none;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.btn-sumar-a-carrito:hover {
+    background-color: #e66a00;
+}
+
+/* ==========================================================================
+   ESTILOS PARA LA INTERFAZ DEL CLIENTE (CATÁLOGO Y CARRITO)
+   ========================================================================== */
+
+/* Contenedor principal de las pantallas del cliente */
+main {
+    flex: 1;
+    padding: 40px 20px;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+main h2 {
+    color: #FF7B00;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 28px;
+}
+
+/* Solución definitiva para las tarjetas de productos del catálogo */
+.card-producto {
+    min-height: 380px; /* Misma altura que el panel de administración */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Estilos de la lista del carrito */
+#lista-carrito {
+    list-style: none;
+    padding: 0;
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* Cada ítem guardado en el carrito */
+.carrito-item {
+    background-color: #000;
+    border: 2px solid #333;
+    border-radius: 12px;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.carrito-item-title {
+    color: white;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.carrito-item-sub {
+    color: #FF7B00;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* Controles de cantidad (+ , - , chau) */
+.carrito-controles {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-control-cart {
+    background-color: #222;
+    border: 1px solid #444;
+    color: white;
+    border-radius: 6px;
+    width: 32px;
+    height: 32px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-control-cart:hover {
+    background-color: #333;
+    border-color: #FF7B00;
+    color: #FF7B00;
+}
+
+.btn-delete-cart {
+    background-color: #58151c;
+    border: 1px solid #c92a2a;
+    color: #f1aeb5;
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+.btn-delete-cart:hover {
+    background-color: #c92a2a;
+    color: white;
+}
+
+/* Cuadro inferior del Total y Confirmación */
+.resumen-compra {
+    max-width: 650px;
+    margin: 30px auto 0 auto;
+    background-color: #000;
+    border: 2px solid #333;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+}
+
+.resumen-compra h3 {
+    font-size: 22px;
+    color: white;
+    margin-bottom: 15px;
+}
+
+#total-carrito {
+    color: #FF7B00;
+    font-weight: bold;
+}
+
+/* Botón Confirmar Compra de la vista del carrito */
+#btn-confirmar-compra {
+    background-color: #FF7B00;
+    border: none;
+    color: white;
+    padding: 14px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+    width: 100%;
+    font-size: 16px;
+    text-align: center;
+}
+
+#btn-confirmar-compra:hover {
+    background-color: #e66a00;
+}
+
+
+
+
+/* ==========================================================================
+   ESTILOS PARA BOTONES DE NAVEGACIÓN Y FILTROS
+   ========================================================================== */
+
+/* Barra de navegación superior */
+nav {
+    display: flex;
+    gap: 15px;
+}
+
+nav button {
+    background-color: transparent;
+    border: 1px solid #FF7B00;
+    color: #FF7B00;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 14px;
+}
+
+nav button:hover {
+    background-color: #FF7B00;
+    color: #000;
+}
+
+
+
+/* Estilos de los títulos de cada sección para que no queden negros */
+.titulo-seccion {
+    color: white;
+    margin-top: 20px;
+    border-bottom: 1px solid #333;
+    padding-bottom: 10px;
+}
+
+
+
+/* ==========================================================================
+   FOOTER GLOBAL (CLIENTE Y ADMIN)
+   ========================================================================== */
+.site-footer {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr; /* 3 columnas: Izquierda, Centro exacto, y Derecha vacía */
+    align-items: center;
+    background-color: #000000;
+    color: #666;
+    padding: 20px 30px;
+    font-size: 13px;
+    margin-top: auto; /* Se asegura de que el footer siempre quede pegado abajo */
+    width: 100%;
+    border-top: 1px solid #1a1a1a; /* Línea sutil para separar del fondo */
+}
+
+.footer-integrantes {
+    text-align: left;
+    color: #888;
+}
+
+.footer-centro {
+    text-align: center;
+}
